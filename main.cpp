@@ -77,7 +77,7 @@ void update(int value)
   glutPostRedisplay();
     glutTimerFunc(20, update, 0);
 
- // ================= SUN ROTATION =================
+ //  SUN ROTATION
 
 if(!rainOn)
 {
@@ -101,7 +101,7 @@ float radiusY = 400;
 sunX = centerX + radiusX * cos(radians);
 sunY = centerY + radiusY * sin(radians);
 
-// ================= DAY / NIGHT =================
+//  DAY / NIGHT
 if(autoMode)
 {
     if(sunAngle >= 210)
@@ -160,7 +160,7 @@ if(turbineAngle > 360)
 }
 
 
-// ================= PLANE MOVEMENT =================
+//  PLANE MOVEMENT
 
 planeX += planeSpeed;
 
@@ -207,7 +207,7 @@ if(fish2X > 850) fish2X = -250;
 if(fish3X > 850) fish3X = -250;
 
 
-// ================= TRAIN MOVEMENT =================
+//  TRAIN MOVEMENT
 
 trainX += trainSpeed * trainDir;
 
@@ -238,8 +238,7 @@ void keyboard(unsigned char key, int x, int y)
 {
     switch(key)
     {
-        // ================= PLANE SPEED =================
-
+        //  PLANE SPEED
         case '+':
 
             planeSpeed += 1.0f;
@@ -255,8 +254,7 @@ void keyboard(unsigned char key, int x, int y)
             cout << "Plane Speed Decreased: " << planeSpeed << endl;
             break;
 
-        // ================= PLANE MOVE =================
-
+        //  PLANE MOVE
         case 'w':
             planeY += 20.0f;
             break;
@@ -265,7 +263,7 @@ void keyboard(unsigned char key, int x, int y)
             planeY -= 20.0f;
             break;
 
-        // ================= DAY MODE =================
+        //  DAY MODE
 
 case 'd':
     autoMode = false;
@@ -274,8 +272,7 @@ case 'd':
     cout << "Day Mode Activated" << endl;
     break;
 
-// ================= NIGHT MODE =================
-
+//NIGHT MODE
 case 'n':
     autoMode = false;
     isNight = true;
@@ -471,7 +468,7 @@ void drawHouse(float tx, float ty, float scale)
     glTranslatef(tx, ty, 0.0f);
     glScalef(scale, scale, 1.0f);
 
-    // ================= ROOF =================
+    //  ROOF
     glBegin(GL_TRIANGLES);
 
     if(isNight)
@@ -485,7 +482,7 @@ void drawHouse(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= HOUSE BODY =================
+    // HOUSE BODY
     glBegin(GL_QUADS);
 
     if(isNight)
@@ -500,7 +497,7 @@ void drawHouse(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= DOOR =================
+    //  DOOR
     glBegin(GL_QUADS);
 
     if(isNight)
@@ -515,7 +512,7 @@ void drawHouse(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= LEFT WINDOW =================
+   // LEFT WINDOW
     glBegin(GL_QUADS);
 
     if(isNight)
@@ -530,7 +527,7 @@ void drawHouse(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= RIGHT WINDOW =================
+    //  RIGHT WINDOW
     glBegin(GL_QUADS);
 
     if(isNight)
@@ -549,7 +546,7 @@ void drawHouse(float tx, float ty, float scale)
     glPopMatrix();
 }
 
-// ================= TREE FUNCTION =================
+// TREE FUNCTION
 
 void drawTree(float tx, float ty, float scale)
 {
@@ -559,7 +556,7 @@ void drawTree(float tx, float ty, float scale)
     glTranslatef(tx, ty, 0.0f);
     glScalef(scale, scale, 1.0f);
 
-    // ================= TRUNK =================
+    //  TRUNK
     glBegin(GL_POLYGON);
 
     if(isNight)
@@ -574,8 +571,7 @@ void drawTree(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= LEAVES =================
-
+    //  LEAVES
     float leafX[] = {0, -50, 50, 0, -35, 35};
     float leafY[] = {-80, -120, -120, -170, -200, -200};
     float leafR[] = {80, 70, 70, 75, 65, 65};
@@ -617,7 +613,7 @@ void drawTree(float tx, float ty, float scale)
 
 void drawFish(float x, float y)
 {
-    // ================= BODY =================
+    //  BODY
 
     glColor3f(1.0f, 0.5f, 0.0f);
 
@@ -647,7 +643,7 @@ void drawFish(float x, float y)
 
     glEnd();
 
-    // ================= EYE =================
+    // EYE
     glColor3f(0.0f, 0.0f, 0.0f);
 
     glPointSize(4);
@@ -655,7 +651,7 @@ void drawFish(float x, float y)
     glVertex2f(x + 85, y + 3);
     glEnd();
 
-    // ================= TAIL FIN =================
+    //  TAIL FIN
     glColor3f(1.0f, 0.4f, 0.0f);
 
     glBegin(GL_TRIANGLES);
@@ -674,7 +670,7 @@ void drawCycleWithMan(float tx, float ty, float scale)
     glTranslatef(tx, ty, 0.0f);
     glScalef(scale, scale, 1.0f);
 
-    // ================= WHEELS =================
+    //  WHEELS
 
     glColor3f(0.0f, 0.0f, 0.0f);
     drawCircle(-60, -50, 35);
@@ -684,8 +680,7 @@ void drawCycleWithMan(float tx, float ty, float scale)
     drawCircle(-60, -50, 18);
     drawCircle(60, -50, 18);
 
-    // ================= CYCLE BODY =================
-
+    //  CYCLE BODY
     glLineWidth(4);
 
     if(isNight)
@@ -726,7 +721,7 @@ void drawCycleWithMan(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= MAN =================
+    //  MAN
 
     // HEAD
     glColor3f(1.0f, 0.8f, 0.6f);
@@ -770,7 +765,7 @@ void drawTurbine(float tx, float ty, float scale)
     glTranslatef(tx, ty, 0.0f);
     glScalef(scale, scale, 1.0f);
 
-    // ================= TOWER =================
+    //  TOWER
 
     glBegin(GL_QUADS);
 
@@ -786,8 +781,7 @@ void drawTurbine(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= ROTATING BLADES =================
-
+    //  ROTATING BLADES
     glPushMatrix();
 
     glTranslatef(0, 50, 0);
@@ -831,7 +825,7 @@ void drawPlane(float tx, float ty, float scale)
     glTranslatef(tx, ty, 0.0f);
     glScalef(scale, scale, 1.0f);
 
-    // ================= PLANE BODY =================
+    //  PLANE BODY
 
     glBegin(GL_POLYGON);
 
@@ -850,7 +844,7 @@ void drawPlane(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= TOP WING =================
+    //  TOP WING
 
     glBegin(GL_TRIANGLES);
 
@@ -865,8 +859,7 @@ void drawPlane(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= BOTTOM WING =================
-
+    // BOTTOM WING
     glBegin(GL_TRIANGLES);
 
     glVertex2f(-10, -20);
@@ -875,7 +868,7 @@ void drawPlane(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= TAIL =================
+    //  TAIL
 
     glBegin(GL_TRIANGLES);
 
@@ -885,7 +878,7 @@ void drawPlane(float tx, float ty, float scale)
 
     glEnd();
 
-    // ================= WINDOWS =================
+    //  WINDOWS
 
     glColor3f(0.3f, 0.6f, 1.0f);
 
@@ -904,7 +897,7 @@ void drawCityBuilding(float tx, float ty, float width, float height)
     // POSITION
     glTranslatef(tx, ty, 0.0f);
 
-    // ================= BUILDING BODY =================
+    //  BUILDING BODY
 
     glBegin(GL_POLYGON);
 
@@ -922,7 +915,7 @@ void drawCityBuilding(float tx, float ty, float width, float height)
 
     glEnd();
 
-    // ================= WINDOWS =================
+    //  WINDOWS
 
     if(isNight)
         glColor3f(1.0f, 1.0f, 0.3f);
@@ -944,7 +937,7 @@ void drawCityBuilding(float tx, float ty, float width, float height)
         }
     }
 
-    // ================= DOOR =================
+    //  DOOR
 
     glBegin(GL_QUADS);
 
@@ -962,7 +955,7 @@ void drawCityBuilding(float tx, float ty, float width, float height)
 
 void drawCityRoad(float x, float y, float width, float height)
 {
-    // ================= ROAD BODY =================
+    //  ROAD BODY
 
     glBegin(GL_QUADS);
 
@@ -978,7 +971,7 @@ void drawCityRoad(float x, float y, float width, float height)
 
     glEnd();
 
-    // ================= BORDER LINES =================
+    //  BORDER LINES
 
     glColor3f(1.0f, 1.0f, 1.0f);
 
@@ -994,7 +987,7 @@ void drawCityRoad(float x, float y, float width, float height)
 
     glEnd();
 
-    // ================= MIDDLE DASH LINES =================
+    //  MIDDLE DASH LINES
 
     glColor3f(1.0f, 1.0f, 0.0f);
 
@@ -1013,7 +1006,7 @@ void drawCityRoad(float x, float y, float width, float height)
 
 void drawTrainLine(float x, float y, float width, float height)
 {
-    // ================= PLATFORM BASE =================
+    //  PLATFORM BASE
 
     glBegin(GL_QUADS);
 
@@ -1029,7 +1022,7 @@ void drawTrainLine(float x, float y, float width, float height)
 
     glEnd();
 
-    // ================= RAIL LINES =================
+    //  RAIL LINES
 
     glColor3f(0.8f, 0.8f, 0.8f);
     glLineWidth(3);
@@ -1044,7 +1037,7 @@ void drawTrainLine(float x, float y, float width, float height)
 
     glEnd();
 
-    // ================= SLEEPERS (WOODEN BLOCKS) =================
+    // SLEEPERS (WOODEN BLOCKS)
 
     if(isNight)
         glColor3f(0.2f, 0.1f, 0.05f);
@@ -1072,7 +1065,7 @@ void drawCar(float x, float y, float scale)
     glTranslatef(x, y, 0.0f);
     glScalef(scale, scale, 1.0f);
 
-    // ================= BODY =================
+    //  BODY
     glBegin(GL_QUADS);
 
     if(isNight)
@@ -1087,7 +1080,7 @@ void drawCar(float x, float y, float scale)
 
     glEnd();
 
-    // ================= TOP (CABIN) =================
+    //  TOP (CABIN)
     glBegin(GL_QUADS);
 
     if(isNight)
@@ -1102,7 +1095,7 @@ void drawCar(float x, float y, float scale)
 
     glEnd();
 
-    // ================= WINDOWS =================
+    //  WINDOWS
     glColor3f(0.7f, 0.9f, 1.0f);
 
     glBegin(GL_QUADS);
@@ -1114,7 +1107,7 @@ void drawCar(float x, float y, float scale)
 
     glEnd();
 
-    // ================= WHEELS =================
+    //  WHEELS
     glColor3f(0.0f, 0.0f, 0.0f);
     drawCircle(40, 0, 20);
     drawCircle(160, 0, 20);
@@ -1128,7 +1121,7 @@ void drawTrain(float x, float y, float scale)
 {
     glPushMatrix();
 
-    // ================= POSITION =================
+    // POSITION
     glTranslatef(x, y, 0.0f);
     glScalef(scale, scale, 1.0f);
 
@@ -1490,7 +1483,7 @@ if(!isCity){
     drawFish(fish1X, -320);
    drawFish(fish2X, -350);
     drawFish(fish3X, -370);
-   // ================= MULTIPLE TREES =================
+   //  MULTIPLE TREES
 
 
      //Cycle
@@ -1640,7 +1633,7 @@ int main(int argc, char *argv[])
 
 
     // CONSOLE MESSAGE
-    cout << "================ PLANE CONTROL ================" << endl;
+    cout << " PLANE CONTROL " << endl;
     cout << "+  -> Increase Plane Speed" << endl;
     cout << "-  -> Decrease Plane Speed" << endl;
     cout << "w  -> Move Plane Up" << endl;
@@ -1673,7 +1666,7 @@ int main(int argc, char *argv[])
    cout << "z -> Move Boat Right" << endl;
 cout << "x -> Move Boat Left" << endl;
 
-    cout << "===============================================" << endl;
+    cout << "" << endl;
 
 
     glutMainLoop();
